@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Our Planet in 2100</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+    <header>
+        
+<div class="wrap">
+    <p class="eyebrow">DSC 106 / EXPLORABLE EXPLANATION</p>
+
+    <h1>Our planet<br>in <em>2100.</em></h1>
+
+    <p class="lead">How different could our future be? Explore three emissions pathways and discover why warming
+        is not equal everywhere.</p>
+
+    <p style="color: #a9bfcc; font-size: 16px;">
+        Created by Edmond Koei
+    </p>
+
+    <a href="#explore">Explore the future ↓</a>
+
+        </div>
+    </header>
+    <main class="wrap">
+        <section id="explore">
+            <p class="eyebrow">01 / THREE POSSIBLE FUTURES</p>
+            
+<h2>One planet, different pathways.</h2>
+
+<p>Climate models simulate how temperatures respond to different emissions pathways. Compare annual
+    temperature changes relative to each region's 1981–2010 modeled average. Select a region and hover over
+    the chart to investigate individual years.</p>
+
+<div style="display: grid; gap: 12px; margin: 25px 0;">
+
+    <div style="border-left: 4px solid #40b8a6; padding: 12px 16px; background: #172a38; border-radius: 6px;">
+        <strong style="color: #40b8a6;">SSP1-2.6 — Low emissions</strong>
+        <p>A future with strong climate action and significant reductions in greenhouse gas emissions.</p>
+    </div>
+
+    <div style="border-left: 4px solid #f5b65f; padding: 12px 16px; background: #172a38; border-radius: 6px;">
+        <strong style="color: #f5b65f;">SSP2-4.5 — Intermediate emissions</strong>
+        <p>A future with moderate climate action and more gradual reductions in emissions.</p>
+    </div>
+
+    <div style="border-left: 4px solid #ff8177; padding: 12px 16px; background: #172a38; border-radius: 6px;">
+        <strong style="color: #ff8177;">SSP5-8.5 — Very high emissions</strong>
+        <p>A future with continued fossil fuel dependence and very high greenhouse gas emissions.</p>
+    </div>
+
+</div>
+
+<div class="panel">
+    <label for="region">Region</label>
+    <select id="region"></select>
+    <div id="legend"></div>
+    <div id="line" class="chart"></div>
+    <p id="line-note" class="note"></p>
+
+            </div>
+        </section>
+        <section>
+            
+<p class="eyebrow">02 / THE UNEVEN PLANET</p>
+
+<h2>But warming is not shared equally.</h2>
+
+<p>The global average can hide large regional differences. Compare regions under the same scenario and year.
+    Switch to a twenty-year average to see long-term changes instead of annual fluctuations.</p>
+
+<div class="panel">
+    <div class="controls">
+        <label>Scenario
+            <select id="scenario">
+                <option value="ssp126">Low · SSP1-2.6</option>
+                <option value="ssp245">Intermediate · SSP2-4.5</option>
+                <option value="ssp585" selected>Very high · SSP5-8.5</option>
+            </select>
+        </label>
+
+        <label>Period
+            <select id="mode">
+                <option value="average">2081–2100 average</option>
+                <option value="annual">Individual year</option>
+            </select>
+        </label>
+
+        <label>Year
+            <output id="year-value">2100</output>
+            <input id="year" type="range" min="2015" max="2100" value="2100" disabled>
+        </label>
+    </div>
+
+    <div id="bars" class="chart"></div>
+    <p id="bar-note" class="note"></p>
+</div>
+
+<div style="border-left: 4px solid #f5b65f; padding: 16px 20px; background: #172a38; border-radius: 6px; margin-top: 24px;">
+    <h3 style="color: #f5b65f; margin-top: 0;">Why does the Arctic warm faster?</h3>
+
+    <p>Arctic amplification describes how the Arctic warms faster than the global average. One contributing factor is the melting of snow and ice, which exposes darker land and ocean surfaces that absorb more sunlight. This leads to further warming and creates a positive feedback loop.</p>
+
+    <p>In our climate model, under the very high emissions scenario, the Arctic is projected to warm by an average of 11.75°C during 2081–2100 relative to 1981–2010, more than twice the global average of 5.07°C.</p>
+</div>
+
+        </section>
+        <section>
+            <p class="eyebrow">03 / WHAT CHANGES OVER TIME?</p>
+            <h2>Explore the pace of warming.</h2>
+            <p>Each tile represents a decade of projected temperature change. Select a scenario above to compare the
+                patterns. Click a tile to inspect that region in the first chart.</p>
+            <div class="panel">
+                <div id="heat" class="chart"></div>
+                <p id="heat-note" class="note"></p>
+            </div>
+        </section>
+        <section class="conclusion">
+            <p class="eyebrow">04 / THE TAKEAWAY</p>
+            <h2>The future is not one fixed temperature.</h2>
+            <p>In ACCESS-CM2, average global warming in 2081–2100 is 2.11°C under SSP1-2.6 versus 5.07°C under SSP5-8.5,
+                relative to 1981–2010. Under the very high emissions pathway, Arctic warming reaches 11.75°C, more than
+                twice the global average. Both the pathway and the region matter.</p>
+            <p>These are conditional projections from one model and one simulation member, not probabilities or a
+                multi-model uncertainty range.</p>
+        </section>
+        <section class="methods">
+            <h2>Data and methodology</h2>
+            <p>CMIP6 ACCESS-CM2, member r1i1p1f1, native grid (gn), monthly near-surface air temperature (tas, Amon).
+                Historical simulation 1980–2014; scenario simulations 2015–2100. Kelvin converted to Celsius; spatial
+                averages weighted by cosine of latitude and annual averages weighted by days per month. Each region has
+                its own historical 1981–2010 baseline. Arctic: 66.5–90°N; Tropics: 23.5°S–23.5°N; hemispheres split at
+                the equator. Regions overlap and are not additive. Decade tiles use 2015–2019 for the first partial
+                decade and 2100 is not included in the decade grid.</p>
+            <p><a href="https://storage.googleapis.com/cmip6/cmip6-zarr-consolidated-stores.csv">CMIP6 data catalog</a>
+                · <a href="climate_data.csv">Download processed CSV</a></p>
+            <p id="video">Demo video: </p>
+        </section>
+    </main>
+    <footer class="wrap">DSC 106 · Final project</footer>
+    <div id="tooltip" role="status" hidden></div>
+</body>
+
+</html>
